@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header app-header">
+        <h1>Task Manager</h1>
+        <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <p class="subtitle">Plan your day and keep track of progress.</p>
+    </header>
+
+    <main class="app-shell" id="main-content">
+        <section class="task-panel" aria-labelledby="task-heading">
+            <h2 id="task-heading">Your Tasks</h2>
+
+            <form id="task-form" class="task-form" novalidate>
+                <label for="task-input">Add a task</label>
+                <div class="input-row">
+                    <input type="text" id="task-input" name="task" maxlength="120" autocomplete="off" required
+                        placeholder="Example: Prepare weekly report">
+                    <button type="submit" id="add-task-btn">Add</button>
+                </div>
+                <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+            </form>
+
+            <p id="task-stats" class="task-stats" aria-live="polite">0 tasks total</p>
+
+            <div class="task-filters" role="group" aria-label="Filter tasks by status">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+                <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+            </div>
+
+            <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
